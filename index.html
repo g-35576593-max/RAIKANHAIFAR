@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haiqal &amp; Farhanah · Galeri Tetamu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="p1" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#d9677c"/><stop offset=".55" stop-color="#8a2a3d"/><stop offset="1" stop-color="#46101b"/></radialGradient>
+ <radialGradient id="p2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ec9aa8"/><stop offset=".6" stop-color="#a73c52"/><stop offset="1" stop-color="#5a1424"/></radialGradient>
+ <radialGradient id="p3" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff1e0"/><stop offset=".6" stop-color="#e9c9a8"/><stop offset="1" stop-color="#b98f6a"/></radialGradient>
+ <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb287"/><stop offset=".55" stop-color="#4f6b4a"/><stop offset="1" stop-color="#2b4028"/></linearGradient>
+ <symbol id="leaf" viewBox="0 0 60 100"><path d="M30 2C60 30 58 72 30 98 2 72 0 30 30 2Z" fill="url(#lf)"/><path d="M30 10V92M30 40l14-12M30 58l-14-12M30 72l13-11" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></symbol>
+ <symbol id="rose" viewBox="-50 -50 100 100"><g stroke="rgba(0,0,0,.2)" stroke-width=".7">
+  <g fill="url(#p1)"><ellipse cy="-26" rx="17" ry="22"/><ellipse cy="-26" rx="17" ry="22" transform="rotate(60)"/><ellipse cy="-26" rx="17" ry="22" transform="rotate(120)"/><ellipse cy="-26" rx="17" ry="22" transform="rotate(180)"/><ellipse cy="-26" rx="17" ry="22" transform="rotate(240)"/><ellipse cy="-26" rx="17" ry="22" transform="rotate(300)"/></g>
+  <g fill="url(#p2)"><ellipse cy="-16" rx="12" ry="16" transform="rotate(30)"/><ellipse cy="-16" rx="12" ry="16" transform="rotate(102)"/><ellipse cy="-16" rx="12" ry="16" transform="rotate(174)"/><ellipse cy="-16" rx="12" ry="16" transform="rotate(246)"/><ellipse cy="-16" rx="12" ry="16" transform="rotate(318)"/></g>
+  <g fill="url(#p1)"><ellipse cy="-8" rx="8" ry="11" transform="rotate(10)"/><ellipse cy="-8" rx="8" ry="11" transform="rotate(100)"/><ellipse cy="-8" rx="8" ry="11" transform="rotate(190)"/><ellipse cy="-8" rx="8" ry="11" transform="rotate(280)"/></g></g>
+  <circle r="5" fill="#3a0b16"/><ellipse cx="-6" cy="-14" rx="9" ry="4" fill="#fff" opacity=".18" transform="rotate(-30 -6 -14)"/></symbol>
+ <symbol id="bud" viewBox="-50 -50 100 100"><g stroke="rgba(0,0,0,.15)" stroke-width=".7" fill="url(#p3)"><ellipse cy="-20" rx="16" ry="26" transform="rotate(-40)"/><ellipse cy="-20" rx="16" ry="26" transform="rotate(40)"/><ellipse cy="-22" rx="14" ry="28"/></g><circle r="4" fill="#b98f6a"/></symbol>
+</defs></svg>
+<div class="decor" id="decor" aria-hidden="true"></div>
+
+<div class="wrap">
+<header>
+ <div class="cluster" id="cluster" aria-hidden="true"></div>
+ <div class="small">Majlis Perkahwinan</div>
+ <h1>Haiqal <span>&amp;</span> Farhanah</h1>
+ <p class="tag">Kongsikan detik indah anda bersama kami</p>
+</header>
+
+<main id="guest">
+ <section class="card" id="formCard">
+  <p class="small" style="text-align:center">Untuk Tetamu</p>
+  <div class="actions">
+   <button class="btn main" id="camBtn">📷 Ambil Gambar</button>
+   <button class="btn alt" id="galBtn">🖼️ Pilih dari Galeri Telefon</button>
+  </div>
+  <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+  <input type="file" id="galIn" accept="image/*" hidden>
+  <div class="bar" id="bar"><i></i></div>
+  <p class="status" id="status"></p>
+ </section>
+ <section class="card thanks" id="thanks" hidden>
+  <h2>Terima kasih! 💐</h2>
+  <p>Gambar dan ucapan anda telah dihantar kepada pengantin.</p>
+  <div class="actions"><button class="btn main" id="again">Hantar Lagi</button></div>
+ </section>
+</main>
+
+<main id="owner" hidden>
+ <section class="card">
+  <p class="small" style="text-align:center">Panel Pemilik Majlis</p>
+  <p class="status" id="ocount" style="font-size:15px"></p>
+  <div class="actions">
+   <button class="btn main" id="dlAll">⬇ Muat Turun Semua (ZIP)</button>
+   <button class="btn alt" id="dlWish">📝 Muat Turun Ucapan (.txt)</button>
+   <button class="btn alt" id="logout">Log Keluar</button>
+  </div>
+  <p class="status" id="ostatus"></p>
+ </section>
+ <div class="divider">Kiriman Tetamu</div>
+ <div class="ogrid" id="ogrid"></div>
+ <div class="empty" id="oempty">Belum ada kiriman daripada tetamu.</div>
+</main>
+
+<footer>Terima kasih kerana meraikan hari bahagia kami ♡<br><a href="#pemilik" id="ownerLink">Pemilik Majlis</a></footer>
+</div>
+
+<div class="modal" id="prev"><div class="sheet">
+ <img id="prevImg" alt="Pratonton">
+ <input type="text" id="gname" maxlength="40" placeholder="Nama anda" autocomplete="name">
+ <textarea id="wish" maxlength="200" rows="3" placeholder="Ucapan ringkas untuk pengantin…"></textarea>
+ <div class="row"><button class="btn alt" id="prevNo">Batal</button><button class="btn main" id="prevOk">Hantar</button></div>
+</div></div>
+
+<div class="modal" id="login"><div class="sheet">
+ <h3 class="mh">Pemilik Majlis</h3>
+ <input type="password" id="pw" placeholder="Kata laluan" autocomplete="current-password">
+ <p class="status warn" id="lerr"></p>
+ <div class="row"><button class="btn alt" id="loginNo">Batal</button><button class="btn main" id="loginOk">Masuk</button></div>
+</div></div>
+
+<div class="modal" id="view"><div class="sheet">
+ <img id="viewImg" alt="Gambar tetamu">
+ <p class="vn"><b id="vName"></b> <small id="vTime"></small></p>
+ <p class="vc" id="vCap"></p>
+ <div class="row"><button class="btn alt" id="dl">⬇ Simpan</button><button class="btn alt" id="del">Padam</button><button class="btn main" id="viewNo">Tutup</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
